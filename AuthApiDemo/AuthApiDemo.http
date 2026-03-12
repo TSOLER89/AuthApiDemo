@@ -1,0 +1,30 @@
+@host = http://localhost:5102
+@token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZWlkIjoiMiIsImVtYWlsIjpbInVzZXIzQGV4YW1wbGUuY29tIiwidXNlcjNAZXhhbXBsZS5jb20iXSwidW5pcXVlX25hbWUiOiJVc2VyIFRocmVlIiwicm9sZSI6IlVzZXIiLCJqdGkiOiI1NWRjMjkxMC1jZGY5LTRiNTAtYjA2NC02NjAzYWY2NmJkOTEiLCJuYmYiOjE3NzMzMjM1ODMsImV4cCI6MTc3MzMyNzE4MywiaWF0IjoxNzczMzIzNTgzLCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3MDAxIiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6MzAwMCJ9.rXjtlzfAL2t1OvWBJh9LpqbzG5cB0d1grgIwwWlHvE0
+
+
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user3@example.com",
+  "name": "User Three",
+  "password": "secret111"
+}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user3@example.com",
+  "password": "secret111"
+}
+
+### Me
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Logout
+POST {{host}}/api/auth/logout
+Authorization: Bearer {{token}}
